@@ -1,0 +1,156 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC Booking System Flow</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+h1 {
+  text-align: center;
+  color: #2d3748;
+  margin-bottom: 30px;
+  font-size: 2em;
+}
+
+.mermaid {
+  display: flex;
+  justify-content: center;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1></h1>
+
+  <div class="mermaid">
+    graph TB
+    Start([User Visits Website]) --> Payment[User Completes ₹99 Payment]
+    
+    Payment --> Lead[Lead Created]
+    Lead --> LeadDB[("<b>Lead Dashboard</b><br/>Entry Created")]
+    Lead --> UserID[Unique User ID Generated]
+    
+    UserID --> DCEntry[DC Entry Created<br/>Slot: PENDING]
+    DCEntry --> DCModule1[("<b>DC Booking Module</b><br/>Date/Time: Blank")]
+    
+    DCEntry --> SlotBook{User Books Slot?}
+    
+    SlotBook -->|Yes| SlotFilled[Date & Time Selected]
+    SlotFilled --> DCModule2[("<b>DC Booking Module</b><br/>Status: Scheduled")]
+    SlotFilled --> Invoice[("<b>Invoice Dashboard</b><br/>Invoice Generated")]
+    
+    SlotBook -->|Manual| ManualBook[Admin Creates DC<br/>via Mobile Number]
+    ManualBook --> DCModule2
+    
+    DCModule2 --> ExpertAssign[DC Team Assigns Expert]
+    ExpertAssign --> AppModule[("<b>Appointment Module</b><br/>User Added")]
+    ExpertAssign --> UserDash[("<b>User Dashboard</b><br/>DC Visible")]
+    ExpertAssign --> DocDash[("<b>Doctor Dashboard</b><br/>DC Visible")]
+    
+    AppModule --> ConsultTime{Consultation Time}
+    
+    ConsultTime -->|Doctor Joins| InProcess[Status: In Process]
+    InProcess --> DCModule3[("<b>DC Booking</b><br/>Status Updated")]
+    
+    InProcess --> CallEnd{Call Ends?}
+    
+    CallEnd -->|Success| Completed[Status: Completed<br/>Manual by DC Team]
+    Completed --> DCModule4[("<b>DC Booking</b><br/>Completed")]
+    Completed --> LeadComplete[("<b>Lead Dashboard</b><br/>Eligible for Follow-up")]
+    Completed --> RecModule[("<b>Recording Module</b><br/>Recording Added")]
+    Completed --> History[("<b>User History Module</b><br/>Entry Created")]
+    Completed --> DocHistory[("<b>Doctor Dashboard</b><br/>History Updated")]
+    Completed --> Metrics1[("<b>Leaderboard</b><br/>Count Added")]
+    
+    CallEnd -->|User Not Join| NoShow[Status: No Show<br/>By DC Team]
+    NoShow --> DCModule5[("<b>DC Booking</b><br/>No Show")]
+    NoShow --> AppNoShow[("<b>Appointment Module</b><br/>Status Updated")]
+    NoShow --> LeadNoShow[("<b>Lead Dashboard</b><br/>Marked No Show")]
+    NoShow --> Metrics2[("<b>Leaderboard</b><br/>NOT Counted")]
+    
+    CallEnd -->|User Cancels| UserCancel[Status: User Cancelled]
+    UserCancel --> Reason[Cancellation Reason<br/>+ Time Auto-captured]
+    Reason --> DCModule6[("<b>DC Booking</b><br/>Cancelled")]
+    Reason --> AppCancel[("<b>Appointment Module</b><br/>Status Updated")]
+    Reason --> Metrics3[("<b>Leaderboard</b><br/>NOT Counted")]
+    
+    CallEnd -->|Tech Problem| TechIssue[Status: Tech Issue]
+    TechIssue --> Reason
+    
+    DCModule2 -.->|Reschedule Action| Reschedule[Date/Time Updated]
+    Reschedule --> AppUpdate[("<b>Appointment Module</b><br/>Updated")]
+    Reschedule --> DocUpdate[("<b>Doctor Dashboard</b><br/>Schedule Updated")]
+    
+    style Start fill:#e3f2fd
+    style Payment fill:#90cdf4
+    style Lead fill:#90cdf4
+    style DCEntry fill:#90cdf4
+    style SlotFilled fill:#90cdf4
+    style ExpertAssign fill:#90cdf4
+    style InProcess fill:#fbb6ce
+    style Completed fill:#fbd38d
+    style NoShow fill:#fbd38d
+    style UserCancel fill:#fbd38d
+    style TechIssue fill:#fbd38d
+    style LeadDB fill:#9ae6b4
+    style DCModule1 fill:#9ae6b4
+    style DCModule2 fill:#9ae6b4
+    style DCModule3 fill:#9ae6b4
+    style DCModule4 fill:#9ae6b4
+    style DCModule5 fill:#9ae6b4
+    style DCModule6 fill:#9ae6b4
+    style Invoice fill:#9ae6b4
+    style AppModule fill:#9ae6b4
+    style UserDash fill:#9ae6b4
+    style DocDash fill:#9ae6b4
+    style RecModule fill:#9ae6b4
+    style History fill:#9ae6b4
+    style DocHistory fill:#9ae6b4
+    style Metrics1 fill:#9ae6b4
+    style Metrics2 fill:#9ae6b4
+    style Metrics3 fill:#9ae6b4
+    style LeadComplete fill:#9ae6b4
+    style LeadNoShow fill:#9ae6b4
+    style AppNoShow fill:#9ae6b4
+    style AppCancel fill:#9ae6b4
+    style AppUpdate fill:#9ae6b4
+    style DocUpdate fill:#9ae6b4
+  </div>
+</div>
+
+<script>
+mermaid.initialize({ 
+  startOnLoad: true,
+  theme: 'default',
+  flowchart: {
+    useMaxWidth: true,
+    htmlLabels: true,
+    curve: 'basis'
+  }
+});
+</script>
+
+</body>
+</html>
